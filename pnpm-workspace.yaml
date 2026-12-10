@@ -17,7 +17,15 @@ allowBuilds:
 #   - nanoid >=3.3.18  : GHSA-2v37-7h3g-55p8 (custom generators loop forever when
 #                        size is zero). Comes via postcss, under astro, vite and
 #                        vitest. Build-time only — nanoid never ships in dist/.
+#   - css-what >=8.1.0 : GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942 and
+#                        GHSA-9j36-46c5-8qff (stringify() re-emits raw rule
+#                        delimiters; deeply nested selectors overflow the stack).
+#                        Comes via svgo under astro. svgo and css-select declare
+#                        ^7.0.0 and have no release on 8.x, whose only breaking
+#                        change is ESM-only. Astro only loads svgo when
+#                        experimental.svgOptimizer is set, which it isn't here.
 overrides:
   yaml@<2.8.3: ^2.8.3
   fast-uri@<3.1.6: ^4.0.0
   nanoid@<3.3.18: ^6.0.0
+  css-what@<8.1.0: ^8.1.0
